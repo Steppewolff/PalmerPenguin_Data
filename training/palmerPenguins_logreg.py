@@ -21,8 +21,8 @@ df_train, df_test = train_test_split(df, test_size=0.2, random_state=5)
 
 # Uso StandardScaler para normalizar las variables numéricas
 scaler = StandardScaler()
-df_train[['culmen_length_mm', 'flipper_length_mm', 'body_mass_g']] = scaler.fit_transform(df_train[['culmen_length_mm', 'flipper_length_mm', 'body_mass_g']])
-df_test[['culmen_length_mm', 'flipper_length_mm', 'body_mass_g']] = scaler.transform(df_test[['culmen_length_mm', 'flipper_length_mm', 'body_mass_g']])
+df_train[['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm', 'body_mass_g']] = scaler.fit_transform(df_train[['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm', 'body_mass_g']])
+df_test[['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm', 'body_mass_g']] = scaler.transform(df_test[['culmen_length_mm', 'culmen_depth_mm', 'flipper_length_mm', 'body_mass_g']])
 
 # Convierto df en diccionarios para usarlos como one-hot en el entrnamiento y testeo, quito la variable objetivo
 y_train = df_train['species'].values
