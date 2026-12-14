@@ -1,5 +1,4 @@
-import json
-import urllib.request
+import requests
 
 URL = "http://localhost:8001"
 
@@ -15,11 +14,8 @@ pinguino["flipper_length_mm"] = float(input("Longitud de la aleta (mm): "))
 pinguino["body_mass_g"] = float(input("Peso (g): "))
 pinguino["sex"] = input("Sexo (MALE, FEMALE): ")
 
-# Convierto el diccionario a JSON y lo envío al endpoint del modelo elegido
-datos = json.dumps(pinguino).encode("utf-8")
-peticion = urllib.request.Request(URL + "/predict_" + modelo, data=datos, headers={"Content-Type": "application/json"})
-
-respuesta = urllib.request.urlopen(peticion)
-resultado = json.loads(respuesta.read())
+# Envío el diccionario como JSON al endpoint del modelo elegido
+respuesta = requests.post(URL + "/predict_" + modelo, json=pinguino)
+resultado = respuesta.json()
 
 print("Especie predicha:", resultado["species"])
