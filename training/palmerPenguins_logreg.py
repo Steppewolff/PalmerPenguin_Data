@@ -6,10 +6,9 @@ from sklearn.linear_model import LogisticRegression
 import pandas as pd
 import pickle
 
-df = pd.read_csv(DATASET_DIR / "penguins_size.csv")
+# Leo el dataset, hay un registro en el que se usa "." para sexo, con la siguiente línea lo reemplazo por NaN, pongo también otros valores posibles, aunque revisando no he visto ninguno
+df = pd.read_csv(DATASET_DIR / "penguins_size.csv", na_values=["", " ", "NA", "NaN", "nan", "na", "N/A", "n/a", "."])
 
-# Hay un registro en el que se usa "." para sexo, con la siguiente línea lo reemplazo por NaN, pongo también otros valores posibles, aunque revisando no he visto ninguno
-na_values=["", " ", "NA", "NaN", "nan", "na", "N/A", "n/a", "."]
 print(df.isna().sum())
 df = df.dropna()
 
@@ -46,4 +45,4 @@ model.fit (train_dv, y_train)
 print(f'Precisión del modelo entrenado: {model.score(test_dv, y_test)}')
 
 with open(MODELS_DIR / "penguins_logreg.pkl", "wb") as f:
-    pickle.dump((dv, model), f)
+    pickle.dump((dv, scaler, model, especie_a_num), f)
